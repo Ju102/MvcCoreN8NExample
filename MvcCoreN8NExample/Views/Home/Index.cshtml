@@ -1,0 +1,30 @@
+﻿@model List<string>
+@{
+    List<string> urls = ViewData["urls"] as List<string>;
+}
+<div class="text-center">
+    <h2>Primer Servicio</h2>
+    <form method="post">
+        <label>Selecciona la web:</label>
+        <select class="form-select" name="paginaweb">
+            @foreach (string url in @urls)
+            {
+                <option value="@url">@url</option>
+            }
+        </select>
+        <button class="btn btn-success w-100 mt-2">Mostrar</button>
+    </form>
+    @if (Model != null)
+    {
+        <div class="row">
+            @foreach (string img in Model)
+            {
+                <div class="card">
+                    <div class="card-body">
+                        <img class="card-img w-25" src="@img" />
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
